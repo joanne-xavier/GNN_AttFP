@@ -1,0 +1,6 @@
+name: pc20
+props: ['pC20']
+units: [""]
+data_seed: 42
+n_splits: 1
+scale: false

@@ -1,0 +1,102 @@
+host:
+  workdir: /Users/joannexavier/Thesis
+config:
+  conf_root: ${host.workdir}/conf
+  select:
+    host: host/local.yaml
+    task: task/multi.yaml
+    model: model/attfp-separate64d.yaml
+dataloader:
+  num_workers: 7
+  pin_memory: true
+  persistent_workers: true
+
+train:
+  optimizer:
+    name: adamw
+    lr: 0.001
+    weight_decay: 0.01
+    betas:
+    - 0.9
+    - 0.999
+  scheduler:
+    name: plateau
+    monitor: valid/mae
+    plateau:
+      mode: min
+      factor: 0.5
+      patience: 20
+      min_lr: 1.0e-06
+      cooldown: 0
+      threshold: 0.0001
+      threshold_mode: rel
+  early_stopping:
+    enabled: true
+    monitor: valid/mae
+    mode: min
+    patience: 30
+    min_delta: 1.0e-05
+  checkpoint:
+    dir: ${host.workdir}/out/${task.name}/checkpoints
+    save_top_k: 1
+    monitor: valid/mae
+    mode: min
+    filename: epoch{epoch:03d}-valmae{valid/mae:.4f}
+    save_last: true
+
+eval:
+  report_spaces:
+  - scaled
+  - real
+  metrics:
+  - mae
+  - rmse
+  - r2
+  save_predictions: true
+  out_dir: ${host.workdir}/out/${task.name}/preds
+  filename_stub: df_preds_${task.name}
+  ensemble:
+    enabled: false
+    method: mean
+
+tsne_umap:
+  properties:
+  - pCMC
+  - AW_ST_CMC
+  - Gamma_max
+  - Area_min
+  - Pi_CMC
+  - pC20
+  seed: 42
+  pca_dims: 2
+  tsne:
+    perplexity: 60
+    iter: 2000
+  umap:
+    n_neighbors: 5
+    min_dist: 1
+    metric: euclidean
+  embedding_key: SMILES
+  dataset_file: ${host.workdir}/data/${task.name}/df_raw.csv
+  embedding_csv: ${host.workdir}/out/${task.name}/embeddings.csv
+  outdir: ${host.workdir}/out/${task.name}/tsne_umap_results
+
+analysis:
+  method: both
+  split: test
+  props: all
+  ig:
+     steps: 128 #number of integration steps
+     baseline: mean #mean or zeros
+  dls:
+   k: 8 #number of baselines to sample
+   baseline: mean
+  target: prediction
+  multi:
+   target: none #sum or #mean
+   top_error_k: 50
+   by_type: true           # enables by-type summary plots if a type column exists
+  viz:
+   top_atoms: 3      # RDKit visuals: top atoms per molecule
+   top_bonds: 3     # RDKit visuals: top bonds per molecule
+  outdir: ${host.workdir}/out/${task.name}/IG_DLS_Results

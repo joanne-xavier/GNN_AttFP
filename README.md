@@ -1,7 +1,7 @@
 <h1 align="center">Surfactant Property Prediction & Embedding Visualisation</h1>
 
 <p align="center">
-Compact pipeline for training AttentiveFP-style models, generating ensemble predictions/embeddings, and visualising chemical space (PCA → t-SNE / UMAP).
+Compact pipeline for training AttentiveFP-style models, generating ensemble predictions/embeddings and visualising chemical space.
 </p>
 
 <p align="center">

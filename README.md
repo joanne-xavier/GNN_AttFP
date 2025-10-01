@@ -48,5 +48,10 @@ python scripts/tsNE_UMAP.py
 
 # 7) Run SHAP/IG Analysis
 python scripts/IG_SHAP_Final.py
+```
+**Acknowledgements**
+This repository adapts components from SurfPro (BigChemistry-RobotLab).
+Original project: https://github.com/BigChemistry-RobotLab/SurfPro
+
 
 

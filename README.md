@@ -1,7 +1,7 @@
 <h1 align="center">Surfactant Property Prediction & Embedding Visualisation</h1>
 
 <p align="center">
-Compact pipeline for training AttentiveFP-style models, generating ensemble predictions/embeddings and visualising chemical space.
+As part of my MSc Thesis titled: Evaluating Shared and Separate Graph Neural Network Architechtures for Surfactant Property Prediction this is a pipeline for training AttentiveFP-style models, generating ensemble predictions/embeddings and visualising chemical space.
 </p>
 
 <p align="center">

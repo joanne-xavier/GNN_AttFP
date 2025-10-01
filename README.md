@@ -12,7 +12,7 @@ Compact pipeline for training AttentiveFP-style models, generating ensemble pred
 </p>
 
 <p align="center">
-  <img src="docs/parity_plots_all.png" width="3600" alt="Parity Plot">
+  <img src="parity_plots_all.png" width="3600" alt="Parity Plot">
 </p>
 
 ## Features
